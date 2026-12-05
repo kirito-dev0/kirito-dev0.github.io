@@ -1,6 +1,6 @@
-# Kirito · 个人简历站
+# Kirito · 个人简历站 (vibe coding)
 
-纯静态中文个人简历页，可直接部署到 GitHub Pages。无构建工具、无打包、无框架。
+纯静态中文个人简历页，可直接部署到 GitHub Pages。无构建工具、无打包、无框架。主要用 vibe coding 完成。
 
 ## 文件
 
