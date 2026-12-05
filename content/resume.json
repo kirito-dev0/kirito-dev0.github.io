@@ -1,0 +1,178 @@
+{
+  "name": "Kirito",
+  "title": "软件开发工程师",
+  "phone": "",
+  "email": "",
+  "github": "",
+  "notifications": [
+    {
+      "app": "校园通",
+      "title": "开学通知",
+      "body": "东北电力大学 · 计算机科学与技术",
+      "time": "2015"
+    },
+    {
+      "app": "同程旅行",
+      "title": "入职成功",
+      "body": "酒旅 C 端商品，入行第一站",
+      "time": "2019"
+    },
+    {
+      "app": "快手",
+      "title": "建设中",
+      "body": "商品类目与属性相关能力",
+      "time": "2020"
+    },
+    {
+      "app": "拼多多",
+      "title": "在岗研发",
+      "body": "库存与商品方向",
+      "time": "2022"
+    },
+    {
+      "app": "滴滴出行",
+      "title": "入职成功",
+      "body": "国际化业务线",
+      "time": "2025"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "edu",
+      "group": "edu",
+      "icon": "edu",
+      "accent": "#1f7a3a",
+      "index": "01",
+      "time": "2015.09 — 2019.06",
+      "org": "东北电力大学",
+      "dept": "计算机科学与技术",
+      "body": "",
+      "detail": {
+        "heroTag": "学历 · 计算机科学与技术",
+        "island": "在读 · 东电",
+        "metric": "",
+        "highlights": [],
+        "stack": []
+      }
+    },
+    {
+      "id": "ly",
+      "group": "ly",
+      "icon": "ly",
+      "accent": "#6b45c4",
+      "index": "02",
+      "time": "2019.02 — 2020.07",
+      "org": "同程旅行",
+      "dept": "Java 开发工程师 · 北京",
+      "body": "负责酒旅 C 端商品相关开发与维护，主要涉及商品定价、浏览（商详 / 列表）、促销和衍生品等。",
+      "detail": {
+        "heroTag": "酒旅 C 端 · 商品",
+        "island": "入职 · 同程",
+        "metric": "定价 · 浏览 · 促销",
+        "highlights": [
+          "酒旅 C 端商品开发与维护",
+          "商品定价、商详与列表浏览",
+          "商品促销与衍生品"
+        ],
+        "stack": ["Java", "Spring", "商品", "促销"]
+      }
+    },
+    {
+      "id": "kwai",
+      "group": "kwai",
+      "icon": "kwai",
+      "accent": "#ff7a1a",
+      "index": "03",
+      "time": "2020.07 — 2022.06",
+      "org": "快手",
+      "dept": "高级 Java 开发工程师 · 北京",
+      "body": "负责商品类目与属性相关研发，覆盖属性模板、前台类目、销售属性，以及标品库、品牌库等能力。",
+      "detail": {
+        "heroTag": "商品类目 · 属性",
+        "island": "在岗 · 快手",
+        "metric": "类目 · 属性 · 标品",
+        "highlights": [
+          "商品类目与属性研发",
+          "属性模板、前台类目、销售属性",
+          "标品库与品牌库相关能力"
+        ],
+        "stack": ["Java", "Spring Boot", "类目", "属性"]
+      }
+    },
+    {
+      "id": "pdd",
+      "group": "pdd",
+      "icon": "pdd",
+      "accent": "#e23a2f",
+      "index": "04",
+      "time": "2022.06 — 2025.09",
+      "org": "拼多多",
+      "dept": "高级 Java 开发工程师 · 上海",
+      "body": "负责库存与商品相关系统研发，支撑主站、买菜等多条业务线。",
+      "detail": {
+        "heroTag": "库存 · 商品",
+        "island": "在岗 · 拼多多",
+        "metric": "库存 · 商品 · 多业务线",
+        "highlights": [
+          "库存与商品系统研发",
+          "支撑主站、买菜等业务线",
+          "平台化方向的日常迭代与维护"
+        ],
+        "stack": ["Java", "Spring", "Redis", "Kafka", "MySQL"]
+      }
+    },
+    {
+      "id": "didi",
+      "group": "didi",
+      "icon": "didi",
+      "accent": "#ff7d32",
+      "index": "05",
+      "time": "2025.12 — 至今",
+      "org": "滴滴出行",
+      "dept": "资深开发工程师 · 国际化",
+      "body": "目前在滴滴国际化相关业务线任职。",
+      "detail": {
+        "heroTag": "国际化业务",
+        "island": "在岗 · 滴滴",
+        "metric": "在职",
+        "highlights": [
+          "滴滴国际化相关业务线"
+        ],
+        "stack": ["Java", "Go", "国际化"]
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "edu",
+      "label": "学校",
+      "src": "assets/icons/edu.jpg"
+    },
+    {
+      "key": "ly",
+      "label": "同程旅行",
+      "src": "assets/icons/ly.jpg"
+    },
+    {
+      "key": "kwai",
+      "label": "快手",
+      "src": "assets/icons/kwai.svg"
+    },
+    {
+      "key": "pdd",
+      "label": "拼多多",
+      "src": "assets/icons/pdd.jpg"
+    },
+    {
+      "key": "didi",
+      "label": "滴滴",
+      "src": "assets/icons/didi.svg"
+    },
+    {
+      "key": "snake",
+      "label": "贪吃蛇",
+      "src": "assets/icons/snake.svg",
+      "utility": true
+    }
+  ]
+}
