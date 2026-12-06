@@ -78,6 +78,7 @@
     closingPhone: document.getElementById("closing-phone"),
     closingEmail: document.getElementById("closing-email"),
     closingGithub: document.getElementById("closing-github"),
+    btnRestart: document.getElementById("btn-restart"),
     appSheet: document.getElementById("app-sheet"),
     appSheetBack: document.getElementById("app-sheet-back"),
     appSheetBarTitle: document.getElementById("app-sheet-bar-title"),
@@ -1172,9 +1173,80 @@
       els.closingGithub.textContent = "";
     }
 
+    if (els.btnRestart) els.btnRestart.classList.add("is-visible");
+
     clearIconFocus();
     await nextFrame();
     els.closing.classList.add("is-in");
+  }
+
+  async function restartFromStart() {
+    if (state.busy) return;
+    if (state.view !== "closing" || els.closing.hidden) return;
+    state.busy = true;
+
+    try {
+      await closeAppSheet(true);
+      await closeSnakeApp(true);
+      unbindSwipeUnlock();
+      hideSwipeUnlockHint();
+      hideScreenGhost();
+      stopGhostSync();
+
+      hideChapterContent();
+      els.chapter.hidden = true;
+      els.skills.hidden = true;
+      els.closing.hidden = true;
+      els.closing.classList.remove("is-in");
+      if (els.btnRestart) els.btnRestart.classList.remove("is-visible");
+      if (els.lockHint) {
+        els.lockHint.hidden = true;
+        els.lockHint.classList.remove("is-in");
+      }
+      clearChapterBackdrop();
+      clearIconFocus();
+      setIconsInteractive(false);
+      setIslandLive("");
+
+      clearPhoneFlipStyles(els.phone);
+      els.phone.classList.remove("is-risen", "is-ready", "is-dragging");
+      resetPhoneMotion();
+      els.phoneScreen.classList.remove("is-locked", "is-app-open");
+
+      els.stage.classList.remove(
+        "is-up",
+        "is-rise-mode",
+        "is-lit",
+        "is-entering-details",
+        "is-chapter-in"
+      );
+      els.stage.hidden = true;
+
+      els.opening.hidden = false;
+      els.opening.classList.remove("is-covered", "is-leaving");
+      els.typeName.textContent = "";
+      els.typeTitle.textContent = "";
+      if (els.typePhone) {
+        els.typePhone.textContent = "";
+        els.typePhone.hidden = true;
+      }
+
+      state.phase = "opening";
+      state.chapterIndex = -1;
+      state.visited = {};
+      state.view = "none";
+      state.returnView = "closing";
+      state.appSheetOpen = false;
+      state.snakeOpen = false;
+      swipeDrag.done = false;
+      swipeDrag.active = false;
+
+      state.busy = false;
+      await runOpening();
+    } catch (err) {
+      state.busy = false;
+      throw err;
+    }
   }
 
   async function goToChapter(index, opts) {
@@ -1284,6 +1356,11 @@
   els.btnNext.addEventListener("click", function () {
     advance();
   });
+  if (els.btnRestart) {
+    els.btnRestart.addEventListener("click", function () {
+      restartFromStart();
+    });
+  }
   els.lockNotifications.addEventListener("click", function (e) {
     var note = e.target && e.target.closest ? e.target.closest(".lock-note") : null;
     if (!note || !els.lockNotifications.contains(note)) return;
